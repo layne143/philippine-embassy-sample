@@ -118,6 +118,13 @@
         return;
       }
       allRows = await response.json();
+      // Records with blank names come first.
+      allRows.sort(function (a, b) {
+        const aBlank = !(a.first_name || a.last_name);
+        const bBlank = !(b.first_name || b.last_name);
+        if (aBlank !== bBlank) return aBlank ? -1 : 1;
+        return 0;
+      });
       render();
     } catch (err) {
       setStatus("Could not reach the directory service.", "err");
