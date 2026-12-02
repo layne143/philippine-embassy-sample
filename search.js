@@ -52,9 +52,7 @@
     return columns;
   }
 
-  function filterRows() {
-    const query = searchInput.value.trim().toLowerCase();
-    if (!query) return allRows;
+  function filterRows(query) {
     const words = query.split(/\s+/);
     // Every word must match at least one column of the row.
     return allRows.filter(function (row) {
@@ -67,21 +65,24 @@
   }
 
   function render() {
-    const rows = filterRows();
-    const columns = visibleColumns();
     container.innerHTML = "";
 
+    const query = searchInput.value.trim().toLowerCase();
+    // Nothing typed yet: show nothing.
+    if (!query) {
+      setStatus("");
+      return;
+    }
+
+    const rows = filterRows(query);
     if (!rows.length) {
-      setStatus(
-        allRows.length
-          ? "No matching records found."
-          : "No records in the directory yet."
-      );
+      setStatus("No matching records found.");
       return;
     }
 
     setStatus(rows.length + " record(s) found.", "ok");
 
+    const columns = visibleColumns();
     const table = document.createElement("table");
     table.className = "admin-table";
     const headRow = table.createTHead().insertRow();
@@ -101,7 +102,6 @@
   }
 
   async function load() {
-    setStatus("Loading directory\u2026");
     try {
       const response = await fetch(
         SUPABASE_URL +
@@ -118,13 +118,6 @@
         return;
       }
       allRows = await response.json();
-      // Records with blank names come first.
-      allRows.sort(function (a, b) {
-        const aBlank = !(a.first_name || a.last_name);
-        const bBlank = !(b.first_name || b.last_name);
-        if (aBlank !== bBlank) return aBlank ? -1 : 1;
-        return 0;
-      });
       render();
     } catch (err) {
       setStatus("Could not reach the directory service.", "err");
