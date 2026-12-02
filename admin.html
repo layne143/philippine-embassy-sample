@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submissions — Embassy Sample Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="titles">
+        <span class="line-small">SAMPLE ADMIN</span>
+        <h1>Submissions</h1>
+        <span class="line-sub">EMBASSY SAMPLE SITE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <p class="disclaimer">Entries submitted through the registration form.</p>
+    <p id="admin-status" class="status"></p>
+    <div id="table-container"></div>
+  </main>
+
+  <script>
+    (async function () {
+      const statusEl = document.getElementById("admin-status");
+      const container = document.getElementById("table-container");
+      const COLUMNS = [
+        ["submittedUtc", "Submitted (UTC)"],
+        ["name", "Name"],
+        ["phone", "Phone #"],
+        ["email", "Email"],
+        ["city", "City"],
+        ["industry", "Industry"],
+        ["company", "Company"],
+        ["position", "Position"],
+        ["affiliationGroup", "Affiliation Group"],
+      ];
+
+      try {
+        const response = await fetch("/api/submissions");
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          statusEl.textContent = data.error || "Could not load submissions (HTTP " + response.status + ").";
+          statusEl.className = "status err";
+          return;
+        }
+        const rows = await response.json();
+        if (!rows.length) {
+          statusEl.textContent = "No submissions yet.";
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "admin-table";
+        const thead = table.createTHead();
+        const headRow = thead.insertRow();
+        for (const [, label] of COLUMNS) {
+          const th = document.createElement("th");
+          th.textContent = label;
+          headRow.appendChild(th);
+        }
+        const tbody = table.createTBody();
+        for (const row of rows) {
+          const tr = tbody.insertRow();
+          for (const [key] of COLUMNS) {
+            tr.insertCell().textContent = row[key] || "";
+          }
+        }
+        container.appendChild(table);
+        statusEl.textContent = rows.length + " submission(s).";
+        statusEl.className = "status ok";
+      } catch (err) {
+        statusEl.textContent = "The submissions service is not available (static mode).";
+        statusEl.className = "status err";
+      }
+    })();
+  </script>
+</body>
+</html>
