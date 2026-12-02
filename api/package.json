@@ -1,9 +1,0 @@
-{
-  "name": "embassy-sample-api",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Simple submissions API for the embassy sample site",
-  "dependencies": {
-    "@azure/data-tables": "^13.2.2"
-  }
-}
