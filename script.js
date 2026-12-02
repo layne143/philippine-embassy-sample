@@ -1,6 +1,5 @@
 (function () {
-  // Supabase project (publishable key — safe for client-side use;
-  // row-level security only allows inserts, never reads).
+  // Supabase project (publishable key — safe for client-side use).
   const SUPABASE_URL = "https://ktrywlfeqerkmvnuhsxt.supabase.co";
   const SUPABASE_KEY = "sb_publishable_3JAsr_73BaNl-6ws0H6c_A_gIT9njcg";
 
@@ -10,7 +9,8 @@
 
   // form field name -> database column
   const FIELDS = {
-    name: "name",
+    firstName: "first_name",
+    lastName: "last_name",
     phone: "phone",
     email: "email",
     city: "city",

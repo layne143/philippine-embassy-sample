@@ -41,6 +41,11 @@
     </div>
   </header>
 
+  <nav class="site-nav">
+    <a href="index.html" class="active">Register</a>
+    <a href="search.html">Search</a>
+  </nav>
+
   <main class="content">
     <p class="disclaimer">Unofficial sample website for demonstration purposes only.</p>
 
@@ -50,8 +55,12 @@
 
       <form id="registration-form" novalidate>
         <div class="field">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" />
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" autocomplete="family-name" />
         </div>
         <div class="field">
           <label for="phone">Phone #</label>
